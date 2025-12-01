@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конференция: Подготовка педагогов | СПб 2024</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #74B956;
+            --primary: #3D88C8;
+            --secondary: #8DB3E0;
+            --light: #f8fafc;
+            --dark: #2c3e50;
+            --gray: #64748b;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.5;
+            color: var(--dark);
+            background-color: white;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger span {
+            width: 22px;
+            height: 2px;
+            background: var(--dark);
+            transition: 0.3s;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(141,179,224,0.08) 0%, rgba(61,136,200,0.04) 100%);
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+        }
+
+        .info-item i {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 70px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* Cards Carousel with Arrows */
+        .cards-carousel {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .carousel-container {
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.4s ease;
+        }
+
+        .carousel-card {
+            min-width: 100%;
+            padding: 0;
+        }
+
+        .card-content {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            padding: 25px 25px 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-date {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .card-body {
+            padding: 20px 25px;
+        }
+
+        .schedule-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .time {
+            min-width: 100px;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .event {
+            flex: 1;
+        }
+
+        .event h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .event p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Carousel Arrows */
+        .carousel-arrows {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .carousel-arrow {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--secondary);
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-arrow:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            padding: 0;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Interactive FAQ Cards */
+        .faq-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .faq-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 0;
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f5f9;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .faq-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .faq-card.active {
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px rgba(116,185,86,0.15);
+        }
+
+        .faq-question {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+            background: white;
+        }
+
+        .faq-question i {
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-card.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .faq-card.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 300px;
+        }
+
+        /* Activities */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+            border: 1px solid #f1f5f9;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-icon {
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .activity-content {
+            padding: 20px;
+        }
+
+        .activity-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .activity-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Excursion Registration */
+        .excursion-card {
+            background: linear-gradient(135deg, rgba(116,185,86,0.1) 0%, rgba(61,136,200,0.05) 100%);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid rgba(116,185,86,0.2);
+        }
+
+        .excursion-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .excursion-text {
+            color: var(--gray);
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #5da044;
+            transform: translateY(-2px);
+        }
+
+        /* Organizers */
+        .organizers-section {
+            background: #f8fafc;
+        }
+
+        .organizers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .organizer-logo {
+            background: white;
+            height: 100px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            transition: transform 0.2s;
+            border: 1px solid #f1f5f9;
+        }
+
+        .organizer-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #f1f5f9;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid #f1f5f9;
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-title {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .contact-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #475569;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(116,185,86,0.3);
+            border: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .organizers-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                border-top: 1px solid #f1f5f9;
+            }
+            
+            nav.active ul {
+                display: flex;
+            }
+            
+            .burger {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 120px 0 50px;
+            }
+            
+            .organizers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .faq-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            
+            .info-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .organizers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .card-header {
+                padding: 20px 20px 15px;
+            }
+            
+            .card-body {
+                padding: 15px 20px;
+            }
+            
+            .carousel-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div>Педкадры 2024</div>
+            </a>
+            
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#about">О конференции</a></li>
+                    <li><a href="#program">Программа</a></li>
+                    <li><a href="#sections">Секции</a></li>
+                    <li><a href="#faq">Вопросы</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Подготовка педагогов как ресурс стратегического развития профессионального образования</h1>
+            <p class="hero-subtitle">Международная научно-практическая конференция в Санкт-Петербурге</p>
+            
+            <div class="info-row">
+                <div class="info-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>25-26 апреля 2024</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Санкт-Петербург</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span>300+ участников</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">О конференции</h2>
+                <p class="section-subtitle">Площадка для обсуждения подготовки педагогических кадров в системе профессионального образования</p>
+            </div>
+            
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">Цель</h3>
+                        <p class="activity-desc">Обсуждение стратегических вопросов развития педагогического образования</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">Формат</h3>
+                        <p class="activity-desc">Пленарные заседания, секции, круглые столы, мастер-классы</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">Аудитория</h3>
+                        <p class="activity-desc">Руководители и преподаватели СПО, работодатели, исследователи</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program -->
+    <section id="program" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Программа</h2>
+                <p class="section-subtitle">Двухдневная программа конференции с ключевыми мероприятиями</p>
+            </div>
+            
+            <div class="cards-carousel">
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Card 1 -->
+                        <div class="carousel-card">
+                            <div class="card-content">
+                                <div class="card-header">
+                                    <div class="card-date">
+                                        <i class="far fa-calendar"></i>
+                                        <span>25 апреля 2024</span>
+                                    </div>
+                                    <h3 class="card-title">День 1: Пленарные заседания</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="schedule-item">
+                                        <div class="time">9:30 – 10:30</div>
+                                        <div class="event">
+                                            <h4>Регистрация участников</h4>
+                                            <p>Приветственный кофе, знакомство</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="schedule-item">
+                                        <div class="time">10:30 – 12:30</div>
+                                        <div class="event">
+                                            <h4>Пленарная дискуссия</h4>
+                                            <p>Подготовка педагогов как ресурс развития образования</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="schedule-item">
+                                        <div class="time">14:30 – 16:30</div>
+                                        <div class="event">
+                                            <h4>Работа секций</h4>
+                                            <p>8 тематических направлений</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="carousel-card">
+                            <div class="card-content">
+                                <div class="card-header">
+                                    <div class="card-date">
+                                        <i class="far fa-calendar"></i>
+                                        <span>26 апреля 2024</span>
+                                    </div>
+                                    <h3 class="card-title">День 2: Выездные мероприятия</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="schedule-item">
+                                        <div class="time">9:30 – 13:00</div>
+                                        <div class="event">
+                                            <h4>Посещение колледжей</h4>
+                                            <p>Экскурсии, обмен опытом</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="schedule-item">
+                                        <div class="time">13:00 – 14:30</div>
+                                        <div class="event">
+                                            <h4>Обед</h4>
+                                            <p>Нетворкинг участников</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="schedule-item">
+                                        <div class="time">15:00 – 18:00</div>
+                                        <div class="event">
+                                            <h4>Экскурсионная программа</h4>
+                                            <p>Музей истории образования, ЦОПП</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 3 -->
+                        <div class="carousel-card">
+                            <div class="card-content">
+                                <div class="card-header">
+                                    <div class="card-date">
+                                        <i class="far fa-calendar"></i>
+                                        <span>Дополнительно</span>
+                                    </div>
+                                    <h3 class="card-title">Ключевые секции</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="schedule-item">
+                                        <div class="time">Секция 1</div>
+                                        <div class="event">
+                                            <h4>Трансформация подготовки</h4>
+                                            <p>Современные подходы к подготовке педагогов</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="schedule-item">
+                                        <div class="time">Секция 2</div>
+                                        <div class="event">
+                                            <h4>Колледжи и вузы</h4>
+                                            <p>Взаимодействие СПО и педагогических вузов</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="schedule-item">
+                                        <div class="time">Секция 3</div>
+                                        <div class="event">
+                                            <h4>ЦОПП</h4>
+                                            <p>Центры опережающей подготовки кадров</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Стрелочки для переключения -->
+                <div class="carousel-arrows">
+                    <button class="carousel-arrow" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="carousel-dots">
+                        <button class="carousel-dot active" data-index="0"></button>
+                        <button class="carousel-dot" data-index="1"></button>
+                        <button class="carousel-dot" data-index="2"></button>
+                    </div>
+                    
+                    <button class="carousel-arrow" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sections -->
+    <section id="sections" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Тематические секции</h2>
+                <p class="section-subtitle">Основные направления работы конференции</p>
+            </div>
+            
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">Трансформация подготовки</h3>
+                        <p class="activity-desc">Современные подходы к подготовке педагогов</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">Колледжи и вузы</h3>
+                        <p class="activity-desc">Взаимодействие СПО и педагогических вузов</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">ЦОПП</h3>
+                        <p class="activity-desc">Центры опережающей подготовки кадров</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">Кадровый резерв</h3>
+                        <p class="activity-desc">Стратегия качества подготовки кадров</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Excursion Registration -->
+            <div class="excursion-card">
+                <h3 class="excursion-title">Регистрация на экскурсии</h3>
+                <p class="excursion-text">Зарегистрируйтесь для участия в экскурсионной программе 26 апреля: посещение колледжей Санкт-Петербурга, музея истории профессионального образования и ЦОПП</p>
+                <a href="https://forms.yandex.ru/u/6617c4c9d046880caf64cb03/" target="_blank" class="btn">
+                    <i class="fas fa-edit"></i> Зарегистрироваться на экскурсии
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ with Interactive Cards -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Вопросы и ответы</h2>
+                <p class="section-subtitle">Нажмите на вопрос, чтобы увидеть ответ</p>
+            </div>
+            
+            <div class="faq-cards">
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>Как зарегистрироваться на конференцию?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Регистрация осуществляется через онлайн-форму по ссылке в разделе "Контакты". После заполнения формы вы получите подтверждение на указанную электронную почту.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>Есть ли плата за участие в конференции?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Участие в конференции бесплатное для всех зарегистрированных участников. Организаторы обеспечивают участие в мероприятиях, раздаточные материалы, кофе-брейки.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>Можно ли принять участие онлайн?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Конференция проводится в очном формате с возможностью онлайн-трансляции пленарных заседаний. Ссылка на трансляцию будет направлена зарегистрированным участникам.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>Где можно ознакомиться с подробной программой?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Полная программа с детальным расписанием всех мероприятий доступна в "Папке участника" по ссылке: <a href="https://disk.yandex.ru/d/70ef4v4dPP1WV" target="_blank" style="color: var(--accent);">https://disk.yandex.ru/d/70ef4v4dPP1WV</a></p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>Как зарегистрироваться на экскурсии?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Регистрация на экскурсии осуществляется через отдельную форму. Нажмите кнопку "Зарегистрироваться на экскурсии" в соответствующем разделе.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span>Кто может принять участие в конференции?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Руководители и преподаватели организаций СПО, представители органов управления образованием, работодатели, производители учебного оборудования, исследователи и эксперты.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizers -->
+    <section class="section organizers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Организаторы</h2>
+                <p class="section-subtitle">Организации, обеспечивающие проведение конференции</p>
+            </div>
+            
+            <div class="organizers-grid">
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 1
+                    </div>
+                </div>
+                
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 2
+                    </div>
+                </div>
+                
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 3
+                    </div>
+                </div>
+                
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 4
+                    </div>
+                </div>
+                
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 5
+                    </div>
+                </div>
+                
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 6
+                    </div>
+                </div>
+                
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 7
+                    </div>
+                </div>
+                
+                <div class="organizer-logo">
+                    <div class="organizer-placeholder">
+                        Лого 8
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Контакты</h2>
+                <p class="section-subtitle">Свяжитесь с организаторами для получения информации</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h4 class="contact-title">Почта</h4>
+                    <p class="contact-text">info@pedagogconf.ru</p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-edit"></i>
+                    <h4 class="contact-title">Регистрация</h4>
+                    <p class="contact-text">
+                        <a href="https://forms.yandex.ru/u/6617c4c9d046880caf64cb03/" target="_blank" style="color: var(--accent); text-decoration: none;">Форма регистрации</a>
+                    </p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-folder-open"></i>
+                    <h4 class="contact-title">Материалы</h4>
+                    <p class="contact-text">
+                        <a href="https://disk.yandex.ru/d/70ef4v4dPP1WV" target="_blank" style="color: var(--accent); text-decoration: none;">Папка участника</a>
+                    </p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-hashtag"></i>
+                    <h4 class="contact-title">Хештег</h4>
+                    <p class="contact-text">#ПрофПеоКадры24</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Конференция</h3>
+                    <div class="footer-links">
+                        <a href="#about">О конференции</a>
+                        <a href="#program">Программа</a>
+                        <a href="#sections">Секции</a>
+                        <a href="#faq">Вопросы</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Участие</h3>
+                    <div class="footer-links">
+                        <a href="https://forms.yandex.ru/u/6617c4c9d046880caf64cb03/" target="_blank">Регистрация</a>
+                        <a href="https://forms.yandex.ru/u/6617c4c9d046880caf64cb03/" target="_blank">Экскурсии</a>
+                        <a href="https://disk.yandex.ru/d/70ef4v4dPP1WV" target="_blank">Материалы</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="footer-links">
+                        <a href="mailto:info@pedagogconf.ru">info@pedagogconf.ru</a>
+                        <span>Санкт-Петербург</span>
+                        <span>25-26 апреля 2024</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 Конференция "Подготовка педагогов как ресурс стратегического развития профессионального образования"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('main-nav');
+        
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+        
+        // Close menu on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                burger.classList.remove('active');
+            });
+        });
+        
+        // Carousel with arrows
+        const carouselTrack = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dots = document.querySelectorAll('.carousel-dot');
+        
+        let currentCard = 0;
+        const cardCount = document.querySelectorAll('.carousel-card').length;
+        
+        function updateCarousel() {
+            carouselTrack.style.transform = `translateX(-${currentCard * 100}%)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentCard);
+            });
+        }
+        
+        // Next button
+        nextBtn.addEventListener('click', () => {
+            currentCard = (currentCard + 1) % cardCount;
+            updateCarousel();
+        });
+        
+        // Previous button
+        prevBtn.addEventListener('click', () => {
+            currentCard = (currentCard - 1 + cardCount) % cardCount;
+            updateCarousel();
+        });
+        
+        // Dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentCard = parseInt(dot.dataset.index);
+                updateCarousel();
+            });
+        });
+        
+        // Auto slide every 8 seconds
+        setInterval(() => {
+            currentCard = (currentCard + 1) % cardCount;
+            updateCarousel();
+        }, 8000);
+        
+        // Interactive FAQ cards
+        document.querySelectorAll('.faq-card').forEach(card => {
+            const question = card.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close other cards
+                document.querySelectorAll('.faq-card').forEach(otherCard => {
+                    if (otherCard !== card) {
+                        otherCard.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current card
+                card.classList.toggle('active');
+            });
+        });
+        
+        // Scroll to top
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Keyboard navigation for carousel
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevBtn.click();
+            } else if (e.key === 'ArrowRight') {
+                nextBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
